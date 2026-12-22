@@ -212,6 +212,8 @@ class VoodooGPIO : public IOService {
     IOWorkLoop *workLoop = nullptr;
     IOCommandGate* command_gate = nullptr;
     OSArray* registered_pin_list = nullptr;
+    IOLock* interrupt_lock = nullptr;
+    bool providerInterruptRegistered = false;
     bool isInterruptBusy;
     UInt32 nInactiveCommunities;
 
